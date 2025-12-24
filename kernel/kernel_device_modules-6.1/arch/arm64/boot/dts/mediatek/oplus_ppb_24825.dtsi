@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+* Copyright (C) 2024-2025 Oplus. All rights reserved.
+*/
+#include <dt-bindings/iio/mt635x-auxadc.h>
+#include <dt-bindings/pinctrl/mt6989-pinfunc.h>
+
+&low_battery_throttling {
+		compatible = "mediatek,low_battery_throttling";
+		pt-shutdown-enable = <0>;
+		lvsys-thd-enable = <1>;
+		vbat-thd-enable = <1>;
+		bat0-thd-volts-l = <
+			3400 3150 2900
+			3500 3250 3000
+			3600 3350 3100
+			3750 3500 3250>;
+		bat0-thd-volts-h = <
+			3500 3400 3150
+			3600 3500 3250
+			3700 3600 3350
+			3850 3750 3500>;
+		bat1-thd-volts-l = <
+			3400 3150 2900
+			3500 3250 3000
+			3600 3350 3100
+			3750 3500 3250>;
+		bat1-thd-volts-h = <
+			3500 3400 3150
+			3600 3500 3250
+			3700 3600 3350
+			3850 3750 3500>;
+		lvsys-thd-volt-l = <2900>;
+		lvsys-thd-volt-h = <3100>;
+		temperature-max-stage = <3>;
+		temperature-stage-threshold = <25 10 0>;
+
+		bat0-aging-threshold = <1000 2000>;
+		bat0-aging-volts-t0 =  <0 0>;
+		bat0-aging-volts-t1 =  <0 0>;
+		bat0-aging-volts-t2 =  <0 0>;
+		bat0-aging-volts-t3 =  <0 0>;
+		bat1-aging-threshold = <1000 2000>;
+		bat1-aging-volts-t0 =  <0 0>;
+		bat1-aging-volts-t1 =  <0 0>;
+		bat1-aging-volts-t2 =  <0 0>;
+		bat1-aging-volts-t3 =  <0 0>;
+
+		throttle-level = <0 1 2 3>,
+						<0 1 2 3>,
+						<0 1 2 3>,
+						<0 1 2 3>;
+		bootmode = <&chosen>;
+		gauge = <&mtk_gauge>;
+	};
+
+&cpu_power_throttling {
+		compatible = "mediatek,cpu-power-throttling";
+
+		lbat-max-level = <3>;
+		lbat-limit-freq-lv1 = < 1800000  1800000 1100000>;
+		lbat-limit-freq-lv2 = < 1500000  1500000 670000>;
+		lbat-limit-freq-lv3 = < 330000   550000 670000>;
+
+		oc-max-level = <2>;
+		oc-limit-freq-lv1 = < 2147483647  2147483647 2147483647>;
+		oc-limit-freq-lv2 = < 1200000  1700000 1900000>;
+
+		soc-max-level = <1>;
+		soc-limit-freq-lv1 = < 2147483647  2147483647 2147483647>;
+	};
+
+&gpu_power_throttling {
+		compatible = "mediatek,gpu-power-throttling";
+
+		lbat-max-level = <3>;
+		lbat-limit-freq = <338000 338000 338000>;
+
+		oc-max-level = <2>;
+		oc-limit-freq = <981000 550000>;
+
+		soc-max-level = <1>;
+		soc-limit-freq = <2147483647>;
+	};
+
+	&bp_thl {
+		compatible = "mediatek,mtk-bp-thl";
+
+		max-throttle-level = <2>;
+		soc-throttle-level = < 0 1>;
+
+		soc-max-stage = <1>;
+		soc-limit-threshold = <15>;
+	};
